@@ -159,6 +159,10 @@
       }
     });
 
+    /* Mantém o nome acessível do logo alinhado à versão exibida. */
+    var brand = document.querySelector('.brand');
+    if (brand) { brand.setAttribute('aria-label', 'CORE v' + ver + ' — início'); }
+
     var dateEl = document.querySelector('[data-date]');
     if (dateEl && release.published_at) {
       dateEl.textContent = 'Publicada em ' + dateLong(release.published_at);
