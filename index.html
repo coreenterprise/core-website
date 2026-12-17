@@ -23,6 +23,9 @@
 </head>
 
 <body>
+  <!-- Barra de carregamento da página -->
+  <div class="load-bar" aria-hidden="true"><span></span></div>
+
   <!-- Spotlight discreto que acompanha o cursor (apenas com mouse) -->
   <div class="cursor-spotlight" aria-hidden="true"></div>
 
@@ -50,6 +53,7 @@
         <a href="#interface">Interface</a>
         <a href="#versoes">Versões</a>
         <a href="#sobre">Sobre</a>
+        <span class="nav-indicator" aria-hidden="true"></span>
       </nav>
 
       <div class="header-social" aria-label="Redes sociais">
@@ -667,6 +671,32 @@
       </div>
     </div>
   </footer>
+
+  <!-- Menu de ações que nasce do botão -->
+  <div class="quick-menu" id="acoes-rapidas">
+    <div class="quick-items" id="acoes-itens" role="group" aria-label="Ações rápidas">
+      <a class="quick-item" href="#download" style="--i:0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+        <span>Baixar CORE</span>
+      </a>
+      <a class="quick-item" data-discord href="https://discord.gg/Z7Kz2uSNmN" target="_blank" rel="noopener noreferrer" style="--i:1">
+        <svg fill="currentColor" aria-hidden="true"><use href="#i-discord"/></svg>
+        <span>Discord</span>
+      </a>
+      <a class="quick-item" data-plus-checkout href="https://discord.com/oauth2/authorize?client_id=1582115674208215196&amp;redirect_uri=https%3A%2F%2Fcore-plus-backend.coreonenterprise.workers.dev%2Fcallback&amp;response_type=code&amp;scope=identify" target="_blank" rel="noopener noreferrer" style="--i:2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg>
+        <span>Comprar Plus</span>
+      </a>
+      <button class="quick-item" type="button" data-to-top style="--i:3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V8m0 0 4 4m-4-4-4 4M4 4h16"/></svg>
+        <span>Voltar ao topo</span>
+      </button>
+    </div>
+    <button class="quick-toggle" type="button" aria-controls="acoes-itens" aria-expanded="false" aria-label="Abrir menu de ações">
+      <svg class="ico-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
 
   <!-- =========================================================================
        CONFIGURAÇÃO DO DISCORD

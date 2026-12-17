@@ -90,8 +90,8 @@
     var img = shot.querySelector('.shot-img');
     if (!img) return;
 
-    function show() { shot.classList.add('has-shot'); }
-    function hide() { shot.classList.remove('has-shot'); }
+    function show() { shot.classList.add('has-shot', 'shot-resolved'); }
+    function hide() { shot.classList.remove('has-shot'); shot.classList.add('shot-resolved'); }
 
     if (img.complete) {
       if (img.naturalWidth > 0) { show(); } else { hide(); }
@@ -161,6 +161,91 @@
     }
     if (!frameId) { frameId = requestAnimationFrame(animate); }
   }, { passive: true });
+})();
+
+/* ==========================================================================
+   Nav que desliza, barra de carregamento e menu que nasce do botão
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  /* Barra de carregamento: desaparece quando a página termina. */
+  var bar = document.querySelector('.load-bar');
+  var barFill = bar && bar.querySelector('span');
+  if (bar && barFill) {
+    requestAnimationFrame(function () { barFill.style.width = '55%'; });
+    function finish() {
+      barFill.style.width = '100%';
+      setTimeout(function () { bar.classList.add('done'); }, 420);
+    }
+    if (document.readyState === 'complete') { finish(); }
+    else { window.addEventListener('load', finish, { once: true }); }
+    setTimeout(function () { bar.classList.add('done'); }, 2500);
+  }
+
+  /* Indicador que desliza entre os links do menu. */
+  var nav = document.querySelector('.nav');
+  var indicator = document.querySelector('.nav-indicator');
+  if (nav && indicator) {
+    function moveTo(link) {
+      if (!link) return;
+      indicator.style.width = link.offsetWidth + 'px';
+      indicator.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+      indicator.classList.add('on');
+    }
+    function toActive() { moveTo(nav.querySelector('a.is-active') || nav.querySelector('a')); }
+
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('mouseenter', function () { moveTo(link); });
+    });
+    nav.addEventListener('mouseleave', toActive);
+    nav.addEventListener('focusin', function (event) {
+      if (event.target.tagName === 'A') { moveTo(event.target); }
+    });
+    nav.addEventListener('focusout', toActive);
+    window.addEventListener('resize', toActive);
+
+    /* Acompanha a classe is-active aplicada pelo observer de seções. */
+    if ('MutationObserver' in window) {
+      var observer = new MutationObserver(toActive);
+      nav.querySelectorAll('a').forEach(function (link) {
+        observer.observe(link, { attributes: true, attributeFilter: ['class'] });
+      });
+    }
+    toActive();
+  }
+
+  /* Menu de ações que nasce do botão. */
+  var quick = document.querySelector('.quick-menu');
+  var quickToggle = quick && quick.querySelector('.quick-toggle');
+  if (quick && quickToggle) {
+    function setOpen(open) {
+      quick.classList.toggle('open', open);
+      quickToggle.setAttribute('aria-expanded', String(open));
+      quickToggle.setAttribute('aria-label', open ? 'Fechar menu de ações' : 'Abrir menu de ações');
+    }
+    quickToggle.addEventListener('click', function () { setOpen(!quick.classList.contains('open')); });
+    quick.querySelectorAll('.quick-item').forEach(function (item) {
+      item.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('click', function (event) {
+      if (quick.classList.contains('open') && !quick.contains(event.target)) { setOpen(false); }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && quick.classList.contains('open')) {
+        setOpen(false);
+        quickToggle.focus();
+      }
+    });
+    var toTop = quick.querySelector('[data-to-top]');
+    if (toTop) {
+      toTop.addEventListener('click', function () {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      });
+    }
+  }
 })();
 
 /* ==========================================================================
