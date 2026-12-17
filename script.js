@@ -103,6 +103,67 @@
 })();
 
 /* ==========================================================================
+   Spotlight do cursor + nav fixo com estado ao rolar
+   Efeitos discretos, desativados em telas sensíveis ao toque e com movimento
+   reduzido. Nada disso é necessário para o conteúdo ou os links funcionarem.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  /* Nav fixo: muda de estado depois que a página começa a rolar. */
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var updateHeader = function () {
+      header.classList.toggle('scrolled', window.scrollY > 12);
+    };
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+  }
+
+  var spot = document.querySelector('.cursor-spotlight');
+  if (!spot || !window.matchMedia) return;
+  if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var x = window.innerWidth / 2;
+  var y = window.innerHeight / 2;
+  var targetX = x;
+  var targetY = y;
+  var frameId = null;
+
+  function place() {
+    spot.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0)';
+  }
+
+  function animate() {
+    x += (targetX - x) * 0.16;
+    y += (targetY - y) * 0.16;
+    place();
+    if (Math.abs(targetX - x) > 0.4 || Math.abs(targetY - y) > 0.4) {
+      frameId = requestAnimationFrame(animate);
+    } else {
+      frameId = null;
+    }
+  }
+
+  place();
+
+  window.addEventListener('pointermove', function (event) {
+    if (event.pointerType && event.pointerType !== 'mouse') return;
+    targetX = event.clientX;
+    targetY = event.clientY;
+    if (reduced) {
+      x = targetX;
+      y = targetY;
+      place();
+      return;
+    }
+    if (!frameId) { frameId = requestAnimationFrame(animate); }
+  }, { passive: true });
+})();
+
+/* ==========================================================================
    Versão automática
    Consulta o release mais recente de coreenterprise/CORE-Updates. Se falhar
    (sem internet, limite da API etc.), os valores escritos no HTML permanecem.

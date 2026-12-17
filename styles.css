@@ -53,6 +53,23 @@ body {
   -webkit-backdrop-filter: blur(14px) saturate(120%);
 }
 
+/* Spotlight do cursor: fica atrás do conteúdo e só aparece com mouse */
+.cursor-spotlight {
+  position: fixed;
+  left: 0; top: 0;
+  width: 460px; height: 460px;
+  margin: -230px 0 0 -230px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,23,40,.10), rgba(255,23,40,.035) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity .4s ease;
+  will-change: transform;
+}
+.js .cursor-spotlight { opacity: 1; }
+@media (hover: none), (pointer: coarse) { .cursor-spotlight { display: none; } }
+
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
@@ -105,6 +122,12 @@ svg { display: block; }
   transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
 }
 .js [data-reveal].in-view { opacity: 1; transform: none; }
+
+/* Pequeno descompasso entre cartões da mesma fileira */
+.js .feature-grid .feature:nth-child(3n+2) { transition-delay: .06s; }
+.js .feature-grid .feature:nth-child(3n+3) { transition-delay: .12s; }
+.js .shots .shot:nth-child(2) { transition-delay: .08s; }
+.js .shots .shot:nth-child(3) { transition-delay: .16s; }
 
 /* ------------------------------------------------------------------- botões */
 
@@ -171,6 +194,12 @@ svg { display: block; }
   -webkit-backdrop-filter: blur(18px) saturate(130%);
   border-bottom: 1px solid var(--line);
   box-shadow: 0 8px 26px rgba(0,0,0,.28);
+  transition: box-shadow .25s ease, border-color .25s ease, background .25s ease;
+}
+.site-header.scrolled {
+  background: rgba(8, 8, 10, .9);
+  border-bottom-color: var(--line-strong);
+  box-shadow: 0 10px 32px rgba(0,0,0,.42);
 }
 
 .header-social { display: flex; align-items: center; gap: 14px; padding-right: 16px; border-right: 1px solid var(--line); }
