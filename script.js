@@ -298,7 +298,7 @@
         case 'v':      el.textContent = 'v' + ver; break;
         case 'label':  el.textContent = 'VERSÃO ESTÁVEL ' + ver; break;
         case 'hero':   el.textContent = 'Baixar CORE ' + ver; break;
-        case 'big':    el.innerHTML = ver + ' <small>/ V3</small>'; break;
+        case 'big':    el.innerHTML = ver + ' <small>/ V4</small>'; break;
         case 'side':   el.textContent = 'v' + ver + ' · Windows 11'; break;
         case 'mock':   el.textContent = 'CORE v' + ver; break;
         case 'footer': el.textContent = 'v' + ver + ' · BUILD ESTÁVEL'; break;
