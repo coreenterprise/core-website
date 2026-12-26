@@ -382,3 +382,64 @@
     })
     .catch(function () { /* falha silenciosa: mantém os dados do HTML */ });
 })();
+
+/* ==========================================================================
+   Efeitos visuais: luz nos cartões, inclinação, linhas de energia e parallax.
+   A luz grande que segue o cursor está no bloco do spotlight.
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (!window.matchMedia) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (mouse) {
+    document.querySelectorAll('.feature,.plan,.fact,.shot,.version-panel,.log,.about-mark,.cta-box').forEach(function (card) {
+      card.classList.add('fx');
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+  if (reduced) return;
+
+  var device = document.querySelector('.device');
+  if (device && mouse) {
+    device.addEventListener('pointermove', function (e) {
+      var r = device.getBoundingClientRect();
+      device.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 7 + 'deg');
+      device.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 7 + 'deg');
+    });
+    device.addEventListener('pointerleave', function () {
+      device.style.setProperty('--rx', '0deg');
+      device.style.setProperty('--ry', '0deg');
+    });
+  }
+
+  /* pulsos vermelhos correndo por algumas linhas do horizonte */
+  var svg = document.querySelector('.horizon > svg');
+  if (svg) {
+    Array.prototype.slice.call(svg.querySelectorAll('path')).forEach(function (path, i) {
+      if (i % 5) return;
+      var copy = path.cloneNode();
+      copy.setAttribute('class', 'flow');
+      copy.setAttribute('pathLength', '1000');
+      copy.style.animationDelay = -(i * 0.37) + 's';
+      svg.appendChild(copy);
+    });
+  }
+
+  var stage = document.querySelector('.plans-stage');
+  var giant = document.querySelector('.giant');
+  if (stage && giant) {
+    var parallax = function () {
+      var top = stage.getBoundingClientRect().top;
+      var t = Math.max(0, Math.min(1, top / window.innerHeight));
+      giant.style.setProperty('--py', (t * 80) + 'px');
+    };
+    window.addEventListener('scroll', parallax, { passive: true });
+    parallax();
+  }
+})();
