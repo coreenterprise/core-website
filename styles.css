@@ -337,3 +337,14 @@ figure{margin:0}
 .giant{translate:0 var(--py,0)}
 @media(hover:none){.fx::before,.fx::after,.cursor-spotlight{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;filter:none}.flow,.cursor-spotlight{display:none}}
+
+/* capturas reais, logo sem moldura e título dos planos */
+.plans-stage{padding-top:0;margin-top:110px}
+.device img{width:100%;height:auto;border-radius:15px}
+.shots{grid-template-columns:1fr 1fr}
+.shot:first-child{grid-column:1/-1;width:100%;max-width:900px;justify-self:center}
+.shot-frame{aspect-ratio:1175/695}
+.shot-img{object-position:center top}
+.core-tile img{width:66px;height:auto}
+.about-mark img{width:190px}
+@media(max-width:860px){.shots{grid-template-columns:1fr;max-width:640px}}
